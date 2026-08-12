@@ -1,0 +1,31 @@
+name: sismo-monitor
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      TZ: America/Bogota
+      SISMO_DATA_DIR: /app/data
+      # En contenedor no hay parlantes: la alarma la reproduce el dashboard.
+      SISMO_LOCAL_AUDIO: "0"
+    volumes:
+      # Config, base de datos y WAV sobreviven a `docker compose down`.
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        SISMO_API: http://backend:8000
+    environment:
+      TZ: America/Bogota
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

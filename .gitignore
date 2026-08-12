@@ -1,0 +1,13 @@
+# datos locales del monitor (config, base de datos y sonidos generados)
+data/
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# node / next
+web/node_modules/
+web/.next/
+web/out/
+.DS_Store
